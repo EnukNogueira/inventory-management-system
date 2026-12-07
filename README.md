@@ -1,92 +1,22 @@
 # Inventory Management System
 
-Sistema de gerenciamento de estoque desenvolvido em Java para controle de materiais e insumos.
+Fiz este projeto em Java pra praticar orientação a objetos num problema simples: cadastrar equipamentos no terminal e recuperar a lista quando abrir o programa de novo.
 
-O projeto foi criado para praticar Programação Orientada a Objetos, organização de classes, controle de estoque e tratamento de exceções.
+O cadastro pede nome, quantidade, condição e localização do item. Se a quantidade não for um número inteiro, o programa pede o valor de novo. Ao encerrar, ele grava os itens no [estoque.json](estoque.json) com Gson. É um arquivo local, sem banco de dados.
 
----
+## Onde está cada parte
 
-## Sobre o projeto
+- [Principal.java](src/principal/Principal.java) abre a sessão, carrega o estoque e salva os dados na saída.
+- [DadosUsuario.java](src/calculos/DadosUsuario.java) lê os campos do cadastro.
+- [GerenciadorDeEstoque.java](src/calculos/GerenciadorDeEstoque.java) mantém a lista de itens e lê e escreve o JSON.
+- [Titulo.java](src/corpo/Titulo.java) representa um item.
 
-A aplicação permite organizar informações relacionadas ao estoque e registrar movimentações de materiais.
+O gerenciador já tem métodos de listagem e retirada, mas eles ainda não aparecem no fluxo do terminal. Por enquanto, o que dá pra testar por ali é o cadastro e a persistência entre sessões.
 
-O projeto foi desenvolvido com foco em conceitos de backend e Programação Orientada a Objetos, buscando separar responsabilidades entre as diferentes partes da aplicação.
+## Rodar no IntelliJ IDEA
 
-Os dados do estoque são armazenados localmente em um arquivo JSON.
+1. Abra a pasta do repositório, configure um JDK e marque `src` como pasta de código-fonte se ela não vier marcada.
+2. Adicione Gson ao módulo. O projeto referencia `com.google.code.gson:gson:2.10.1`.
+3. Execute `principal.Principal` com a raiz do repositório como diretório de trabalho. É lá que o programa lê e salva `estoque.json`.
 
----
-
-## Funcionalidades
-
-- Cadastro de itens e peças
-- Registro de entradas no estoque
-- Registro de saídas
-- Consulta dos itens cadastrados
-- Controle dos níveis de estoque
-- Persistência das informações em JSON
-- Tratamento de exceções
-
----
-
-## Tecnologias utilizadas
-
-- **Java**
-- **JSON** — persistência dos dados
-- **JDBC / SQL** — conceitos de persistência e gerenciamento de dados
-- **IntelliJ IDEA** — ambiente de desenvolvimento
-
----
-
-## Conceitos de Programação Orientada a Objetos
-
-- [x] Classes e objetos
-- [x] Encapsulamento
-- [x] Herança
-- [x] Organização por responsabilidades
-- [x] Tratamento de exceções
-- [x] Baixo acoplamento
-- [x] Alta coesão
-
----
-
-## Estrutura do projeto
-
-- `src/` — código-fonte da aplicação
-- `estoque.json` — armazenamento local dos dados
-- `PROJETO ESTOQUE.iml` — configuração do projeto
-- `README.md` — documentação
-
----
-
-## Como executar
-
-Clone o repositório:
-
-```bash
-git clone https://github.com/EnukNogueira/inventory-management-system.git
-cd inventory-management-system
-```
-
-Abra o projeto no IntelliJ IDEA e execute a classe principal da aplicação.
-
-O projeto requer Java instalado no ambiente.
-
----
-
-## Objetivo do estudo
-
-O objetivo deste projeto foi aplicar conceitos de Programação Orientada a Objetos em uma aplicação prática de gerenciamento de estoque.
-
-O projeto também foi uma oportunidade para trabalhar com organização de código, tratamento de erros e persistência de informações.
-
----
-
-## Autor
-
-**Enuk Nogueira**
-
-Estudante de Big Data e Inteligência Analítica pela PUCPR, com foco em Análise de Dados e Ciência de Dados.
-
-[![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/enuknogueira/)
-
-[![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/EnukNogueira)
+**Enuk Nogueira** · [LinkedIn](https://www.linkedin.com/in/enuknogueira/)
